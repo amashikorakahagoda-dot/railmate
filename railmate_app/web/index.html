@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="A new Flutter project.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="railmate_app">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png"/>
+  <title>railmate_app</title>
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  <script src="flutter_bootstrap.js" async></script>
+
+  <!-- 👇 මේ Script එක තමයි .env ෆයිල් එක කියවන්නේ -->
+  <script>
+    window.addEventListener('load', function() {
+      fetch('.env')
+        .then(response => response.text())
+        .then(text => {
+          const lines = text.split('\n');
+          lines.forEach(line => {
+            const [key, value] = line.split('=');
+            if (key && value) {
+              window.process = window.process || {};
+              window.process.env = window.process.env || {};
+              window.process.env[key.trim()] = value.trim();
+            }
+          });
+          console.log('Environment loaded successfully!');
+        })
+        .catch(error => console.error('Error loading .env:', error));
+    });
+  </script>
+</body>
+</html>
